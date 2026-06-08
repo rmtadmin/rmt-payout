@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>RMT Payout</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Profile -->
+        <div class="card profile-card" id="profile">
+            <div class="profile-header">
+                <div class="avatar" id="avatar">?</div>
+                <div class="profile-info">
+                    <div class="name" id="name">Loading...</div>
+                    <div class="subtitle" id="joined"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-earned">$0</div>
+                <div class="stat-label">This month</div>
+            </div>
+            <div class="stat-card accent">
+                <div class="stat-value" id="stat-pending">$0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-tasks">0</div>
+                <div class="stat-label">Tasks</div>
+            </div>
+        </div>
+
+        <!-- Wallet -->
+        <div class="card" id="wallet-card">
+            <div class="card-title">Wallet</div>
+            <div id="wallet-status">
+                <div class="wallet-not-connected">
+                    <p>Connect your TON wallet to receive payouts</p>
+                    <button class="btn btn-primary" id="btn-connect">Connect Wallet</button>
+                </div>
+            </div>
+            <div id="wallet-connected" style="display:none">
+                <div class="wallet-address" id="wallet-address"></div>
+                <button class="btn btn-secondary" id="btn-change">Change</button>
+            </div>
+        </div>
+
+        <!-- Payout History -->
+        <div class="card">
+            <div class="card-title">Payout History</div>
+            <div id="payouts-list">
+                <div class="empty-state">No payouts yet</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
